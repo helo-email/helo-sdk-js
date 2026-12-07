@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.1
+
+- Path parameters are now URL-encoded. An ID containing characters such as `/`, `?` or `#` is sent as
+  that ID, where it used to change the request's path and query.
+
 ## 1.4.0
 
 - Added `validation` parameter to batch sending requests, allowing control over the processing behaviour of partial failures.

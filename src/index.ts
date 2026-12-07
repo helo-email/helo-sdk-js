@@ -70,7 +70,7 @@ class Helo {
       fetch: options.fetch,
       maxRetries: options.maxRetries,
       timeout: options.timeout,
-      userAgent: "helo-email-sdk/1.4.0",
+      userAgent: "helo-email-sdk/1.4.1",
     });
 
     this.channels = new Channels(client);
