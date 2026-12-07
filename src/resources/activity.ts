@@ -23,6 +23,7 @@ export class Activity {
     params: {
       channelId?: string;
       messageId?: string;
+      cursor?: string;
       after?: number;
       startDate?: string;
       endDate?: string;
@@ -46,6 +47,7 @@ export class Activity {
   async listMessages(
     params: {
       channelId?: string;
+      cursor?: string;
       after?: number;
       startDate?: string;
       endDate?: string;

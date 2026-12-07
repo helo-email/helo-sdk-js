@@ -31,6 +31,7 @@ describe("activity", () => {
     const result = await client.activity.listEvents({
       channelId: "550e8400-e29b-41d4-a716-446655440000",
       messageId: "550e8400-e29b-41d4-a716-446655440000",
+      cursor: "example",
       after: 10,
       startDate: "2024-01-01T00:00:00Z",
       endDate: "2024-01-01T00:00:00Z",
@@ -53,6 +54,7 @@ describe("activity", () => {
     expect(url.searchParams.get("messageId")).toBe(
       String("550e8400-e29b-41d4-a716-446655440000"),
     );
+    expect(url.searchParams.get("cursor")).toBe(String("example"));
     expect(url.searchParams.get("after")).toBe(String(10));
     expect(url.searchParams.get("startDate")).toBe(
       String("2024-01-01T00:00:00Z"),
@@ -73,6 +75,7 @@ describe("activity", () => {
   it("listMessages", async () => {
     const result = await client.activity.listMessages({
       channelId: "550e8400-e29b-41d4-a716-446655440000",
+      cursor: "example",
       after: 10,
       startDate: "2024-01-01T00:00:00Z",
       endDate: "2024-01-01T00:00:00Z",
@@ -92,6 +95,7 @@ describe("activity", () => {
     expect(url.searchParams.get("channelId")).toBe(
       String("550e8400-e29b-41d4-a716-446655440000"),
     );
+    expect(url.searchParams.get("cursor")).toBe(String("example"));
     expect(url.searchParams.get("after")).toBe(String(10));
     expect(url.searchParams.get("startDate")).toBe(
       String("2024-01-01T00:00:00Z"),

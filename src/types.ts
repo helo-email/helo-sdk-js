@@ -81,6 +81,7 @@ export interface ActivityMailAddress {
 }
 
 export interface ActivityEvent {
+  eventId: string;
   messageId: string;
   channelId: string;
   mailType: "transactional" | "broadcast";
@@ -95,12 +96,14 @@ export interface ActivityEvent {
 }
 
 export interface PaginatedEventsResponse {
+  cursor?: string;
   after?: number;
   totalCount: number;
   results: ActivityEvent[];
 }
 
 export interface PaginatedMessagesResponse {
+  cursor?: string;
   after?: number;
   totalCount: number;
   results: Message[];
@@ -156,6 +159,7 @@ export interface MessageDetailsResponse {
   }[];
   tracking: { links?: boolean; opens?: boolean };
   events: {
+    eventId?: string;
     eventType?: EventType;
     timestamp?: string;
     recipients?: string[];

@@ -25,6 +25,7 @@ const helo = new Helo(apiKey);
 const result = await helo.activity.listEvents({
   channelId: "550e8400-e29b-41d4-a716-446655440000",
   messageId: "550e8400-e29b-41d4-a716-446655440000",
+  cursor: "example",
   after: 10,
   startDate: "2024-01-01T00:00:00Z",
   endDate: "2024-01-01T00:00:00Z",
@@ -55,6 +56,7 @@ const helo = new Helo(apiKey);
 
 const result = await helo.activity.listMessages({
   channelId: "550e8400-e29b-41d4-a716-446655440000",
+  cursor: "example",
   after: 10,
   startDate: "2024-01-01T00:00:00Z",
   endDate: "2024-01-01T00:00:00Z",
