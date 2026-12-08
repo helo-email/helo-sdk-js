@@ -17,7 +17,7 @@ export class Activity {
   }
 
   /**
-   * List activity events
+   * List events
    */
   async listEvents(
     params: {

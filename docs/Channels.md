@@ -53,6 +53,7 @@ const result = await helo.channels.create({
   name: "test-name",
   deliveryType: Helo.DeliveryType.LIVE,
   tracking: { links: true, opens: true },
+  unsubscribeMode: Helo.UnsubscribeMode.HELO,
 });
 ```
 
@@ -99,6 +100,7 @@ const result = await helo.channels.update(
     name: "test-name",
     deliveryType: Helo.DeliveryType.LIVE,
     tracking: { links: true, opens: true },
+    unsubscribeMode: Helo.UnsubscribeMode.HELO,
   },
 );
 ```

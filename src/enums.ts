@@ -12,6 +12,15 @@ export const DeliveryType = {
 
 export type DeliveryType = (typeof DeliveryType)[keyof typeof DeliveryType];
 
+export const UnsubscribeMode = {
+  HELO: "helo",
+  DELEGATED: "delegated",
+  EXTERNAL: "external",
+} as const;
+
+export type UnsubscribeMode =
+  (typeof UnsubscribeMode)[keyof typeof UnsubscribeMode];
+
 export const EventType = {
   ACCEPTED: "accepted",
   PROCESSED: "processed",

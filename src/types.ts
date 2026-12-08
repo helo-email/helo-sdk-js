@@ -1,6 +1,7 @@
 import type {
   MailType,
   DeliveryType,
+  UnsubscribeMode,
   EventType,
   MessageStatus,
   DnsRecordStatus,
@@ -19,6 +20,7 @@ export interface ChannelDetailsResponse {
   createdAt?: string;
   updatedAt?: string;
   tracking?: ChannelTracking;
+  unsubscribeMode?: UnsubscribeMode;
 }
 
 export interface ChannelBasicResponse {
@@ -37,6 +39,7 @@ export interface CreateChannelRequest {
   name: string;
   deliveryType: DeliveryType;
   tracking?: CreateChannelTracking;
+  unsubscribeMode?: UnsubscribeMode;
 }
 
 export interface CreateChannelTracking {
@@ -68,6 +71,7 @@ export interface UpdateChannelRequest {
   name?: string;
   deliveryType?: DeliveryType;
   tracking?: UpdateChannelTracking;
+  unsubscribeMode?: UnsubscribeMode;
 }
 
 export interface UpdateChannelTracking {

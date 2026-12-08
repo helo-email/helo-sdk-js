@@ -2,7 +2,7 @@
 
 | Method                                             | HTTP request                    | Description              |
 | -------------------------------------------------- | ------------------------------- | ------------------------ |
-| [**listEvents**](Activity.md#listEvents)           | **GET** /activity/events        | List activity events     |
+| [**listEvents**](Activity.md#listEvents)           | **GET** /activity/events        | List events              |
 | [**listMessages**](Activity.md#listMessages)       | **GET** /activity/messages      | List messages            |
 | [**retrieveMessage**](Activity.md#retrieveMessage) | **GET** /activity/messages/{id} | Retrieve message details |
 
@@ -10,7 +10,7 @@
 
 > listEvents({ ... }) → Object
 
-List activity events
+List events
 
 Retrieves activity events for messages, including delivery status, opens, clicks, bounces, unsubscribes and complaints.
 

@@ -55,6 +55,7 @@ describe("channels", () => {
       name: "test-name",
       deliveryType: Helo.DeliveryType.LIVE,
       tracking: { links: true, opens: true },
+      unsubscribeMode: Helo.UnsubscribeMode.HELO,
     });
 
     expect(result).toBeDefined();
@@ -65,6 +66,7 @@ describe("channels", () => {
     expect(body.name).toEqual("test-name");
     expect(body.deliveryType).toEqual(Helo.DeliveryType.LIVE);
     expect(body.tracking).toEqual({ links: true, opens: true });
+    expect(body.unsubscribeMode).toEqual(Helo.UnsubscribeMode.HELO);
   });
 
   it("retrieve", async () => {
@@ -88,6 +90,7 @@ describe("channels", () => {
         name: "test-name",
         deliveryType: Helo.DeliveryType.LIVE,
         tracking: { links: true, opens: true },
+        unsubscribeMode: Helo.UnsubscribeMode.HELO,
       },
     );
 
@@ -99,6 +102,7 @@ describe("channels", () => {
     expect(body.name).toEqual("test-name");
     expect(body.deliveryType).toEqual(Helo.DeliveryType.LIVE);
     expect(body.tracking).toEqual({ links: true, opens: true });
+    expect(body.unsubscribeMode).toEqual(Helo.UnsubscribeMode.HELO);
     expect(lastRequest.url).toContain(
       "/channels/550e8400-e29b-41d4-a716-446655440000",
     );

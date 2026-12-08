@@ -11,6 +11,7 @@ import { Templates } from "./resources/templates.js";
 import { Webhooks } from "./resources/webhooks.js";
 import { MailType } from "./enums.js";
 import { DeliveryType } from "./enums.js";
+import { UnsubscribeMode } from "./enums.js";
 import { EventType } from "./enums.js";
 import { MessageStatus } from "./enums.js";
 import { DnsRecordStatus } from "./enums.js";
@@ -70,7 +71,7 @@ class Helo {
       fetch: options.fetch,
       maxRetries: options.maxRetries,
       timeout: options.timeout,
-      userAgent: "helo-email-sdk/2.0.0",
+      userAgent: "helo-email-sdk/2.1.0",
     });
 
     this.channels = new Channels(client);
@@ -87,6 +88,7 @@ class Helo {
   static ApiError = ApiError;
   static MailType = MailType;
   static DeliveryType = DeliveryType;
+  static UnsubscribeMode = UnsubscribeMode;
   static EventType = EventType;
   static MessageStatus = MessageStatus;
   static DnsRecordStatus = DnsRecordStatus;
