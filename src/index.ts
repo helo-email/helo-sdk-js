@@ -18,6 +18,7 @@ import { DnsRecordStatus } from "./enums.js";
 import { DnsRecordType } from "./enums.js";
 import { BroadcastStatus } from "./enums.js";
 import { AttachmentDisposition } from "./enums.js";
+import { TemplateMode } from "./enums.js";
 import { BatchValidationMode } from "./enums.js";
 import { SuppressionReason } from "./enums.js";
 import { WebhookEvent } from "./enums.js";
@@ -71,7 +72,7 @@ class Helo {
       fetch: options.fetch,
       maxRetries: options.maxRetries,
       timeout: options.timeout,
-      userAgent: "helo-email-sdk/2.1.0",
+      userAgent: "helo-email-sdk/2.2.0",
     });
 
     this.channels = new Channels(client);
@@ -95,6 +96,7 @@ class Helo {
   static DnsRecordType = DnsRecordType;
   static BroadcastStatus = BroadcastStatus;
   static AttachmentDisposition = AttachmentDisposition;
+  static TemplateMode = TemplateMode;
   static BatchValidationMode = BatchValidationMode;
   static SuppressionReason = SuppressionReason;
   static WebhookEvent = WebhookEvent;

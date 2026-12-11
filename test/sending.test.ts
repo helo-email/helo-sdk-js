@@ -290,6 +290,7 @@ describe("sending", () => {
           text: "Hi {{name}}. This is a broadcast, delivered with <3 by Helo.",
           inlineStyles: true,
           data: {},
+          mode: Helo.TemplateMode.LIQUID,
         },
         tracking: { opens: true, links: true },
         attachments: [
@@ -341,6 +342,7 @@ describe("sending", () => {
       text: "Hi {{name}}. This is a broadcast, delivered with <3 by Helo.",
       inlineStyles: true,
       data: {},
+      mode: Helo.TemplateMode.LIQUID,
     });
     expect(body.tracking).toEqual({ opens: true, links: true });
     expect(body.attachments).toEqual([
@@ -397,6 +399,7 @@ describe("sending", () => {
           text: "Hi {{name}}. This is a broadcast, delivered with <3 by Helo.",
           inlineStyles: true,
           data: {},
+          mode: Helo.TemplateMode.LIQUID,
         },
         tracking: { opens: true, links: true },
         attachments: [

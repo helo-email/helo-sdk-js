@@ -132,6 +132,7 @@ const result = await helo.sending.sendBroadcast(
       text: "Hi {{name}}. This is a broadcast, delivered with <3 by Helo.",
       inlineStyles: true,
       data: {},
+      mode: Helo.TemplateMode.LIQUID,
     },
     tracking: { opens: true, links: true },
     attachments: [

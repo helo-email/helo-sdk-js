@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.2.0
+
+- Added `mode` to a message's or broadcast's `template`, taking a `Helo.TemplateMode`: `LIQUID`
+  (the default) renders full Liquid, `SIMPLE` only replaces `{{ key }}` with values from `data`, and
+  `NONE` sends the content as written.
+- `SendMessageResponse`, each result of `sending.sendTransactionalBatch`, is now typed as an accepted
+  or a failed response, where it used to be an empty object. Check `status` to narrow it: when it is
+  `"failed"`, the result has `errorCode` and `errorMessage`.
+- `headers` and `metadata` are now typed `Record<string, string>` instead of `Record<string, unknown>`,
+  matching what the API accepts: it rejects non-string values with a 400. Validation `errors` are now
+  typed `Record<string, ValidationError[]>`.
+
 ## 2.1.0
 
 - Added `unsubscribeMode` to channels.

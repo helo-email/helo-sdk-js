@@ -8,6 +8,7 @@ import type {
   DnsRecordType,
   BroadcastStatus,
   AttachmentDisposition,
+  TemplateMode,
   BatchValidationMode,
   SuppressionReason,
   WebhookEvent,
@@ -59,7 +60,7 @@ export interface ErrorResponse {
   code?: string;
   detail?: string;
   requestId?: string;
-  errors?: Record<string, unknown>;
+  errors?: Record<string, ValidationError[]>;
 }
 
 export interface PaginationResultOfChannelBasicResponse {
@@ -95,7 +96,7 @@ export interface ActivityEvent {
   subject: string;
   recipients: string[];
   tags?: string[];
-  metadata?: Record<string, unknown>;
+  metadata?: Record<string, string>;
   details?: Record<string, unknown>;
 }
 
@@ -154,8 +155,8 @@ export interface MessageDetailsResponse {
   html?: string;
   body?: string;
   tags?: string[];
-  headers?: Record<string, unknown>;
-  metadata?: Record<string, unknown>;
+  headers?: Record<string, string>;
+  metadata?: Record<string, string>;
   attachments?: {
     fileName?: string;
     disposition?: "inline" | "attachment";
@@ -250,19 +251,20 @@ export interface SendBroadcastRequest {
     text?: string;
     inlineStyles?: boolean;
     data?: Record<string, unknown>;
+    mode?: TemplateMode;
   };
   tracking?: { opens?: boolean; links?: boolean };
   attachments?: Attachment[];
   tags?: string[];
-  headers?: Record<string, unknown>;
-  metadata?: Record<string, unknown>;
+  headers?: Record<string, string>;
+  metadata?: Record<string, string>;
   messages: {
     to?: MailAddress[];
     cc?: MailAddress[];
     bcc?: MailAddress[];
     tags?: string[];
-    headers?: Record<string, unknown>;
-    metadata?: Record<string, unknown>;
+    headers?: Record<string, string>;
+    metadata?: Record<string, string>;
     data?: Record<string, unknown>;
   }[];
 }
@@ -288,15 +290,18 @@ export interface SendMessageRequest {
     text?: string;
     inlineStyles?: boolean;
     data?: Record<string, unknown>;
+    mode?: TemplateMode;
   };
   tracking?: { opens?: boolean; links?: boolean };
   attachments?: Attachment[];
   tags?: string[];
-  headers?: Record<string, unknown>;
-  metadata?: Record<string, unknown>;
+  headers?: Record<string, string>;
+  metadata?: Record<string, string>;
 }
 
-export interface SendMessageResponse {}
+export type SendMessageResponse =
+  | (SendMessageAcceptedResponse & { status: "accepted" | "delayed" })
+  | (SendMessageFailedResponse & { status: "failed" });
 
 export interface SendMessageAcceptedResponse {
   status?: string;
@@ -308,7 +313,7 @@ export interface SendMessageFailedResponse {
   status: string;
   errorCode: string;
   errorMessage: string;
-  errors?: Record<string, unknown>;
+  errors?: Record<string, ValidationError[]>;
 }
 
 export interface SendMessageBatchRequest {
@@ -353,8 +358,8 @@ export interface BroadcastContent {
     size?: number;
   }[];
   tags?: string[];
-  headers?: Record<string, unknown>;
-  metadata?: Record<string, unknown>;
+  headers?: Record<string, string>;
+  metadata?: Record<string, string>;
 }
 
 export interface BroadcastTracking {
@@ -599,7 +604,7 @@ export interface DeliveryWebhookPayloadCommon {
   mailType?: MailType;
   subject?: string;
   tags?: string[];
-  metadata?: Record<string, unknown>;
+  metadata?: Record<string, string>;
   timestamp?: string;
 }
 
@@ -611,7 +616,7 @@ export interface MessageAcceptedWebhookPayload {
   mailType: MailType;
   subject?: string;
   tags?: string[];
-  metadata?: Record<string, unknown>;
+  metadata?: Record<string, string>;
   timestamp: string;
 }
 
@@ -623,7 +628,7 @@ export interface MessageProcessedWebhookPayload {
   mailType: MailType;
   subject?: string;
   tags?: string[];
-  metadata?: Record<string, unknown>;
+  metadata?: Record<string, string>;
   timestamp: string;
 }
 
@@ -636,7 +641,7 @@ export interface EmailDeliveredWebhookPayload {
   mailType: MailType;
   subject?: string;
   tags?: string[];
-  metadata?: Record<string, unknown>;
+  metadata?: Record<string, string>;
   timestamp: string;
 }
 
@@ -649,7 +654,7 @@ export interface EmailBouncedWebhookPayload {
   mailType: MailType;
   subject?: string;
   tags?: string[];
-  metadata?: Record<string, unknown>;
+  metadata?: Record<string, string>;
   timestamp: string;
 }
 
@@ -662,7 +667,7 @@ export interface EmailOpenedWebhookPayload {
   mailType: MailType;
   subject?: string;
   tags?: string[];
-  metadata?: Record<string, unknown>;
+  metadata?: Record<string, string>;
   timestamp: string;
 }
 
@@ -675,7 +680,7 @@ export interface LinkClickedWebhookPayload {
   mailType: MailType;
   subject?: string;
   tags?: string[];
-  metadata?: Record<string, unknown>;
+  metadata?: Record<string, string>;
   timestamp: string;
 }
 
@@ -688,7 +693,7 @@ export interface RecipientComplainedWebhookPayload {
   mailType: MailType;
   subject?: string;
   tags?: string[];
-  metadata?: Record<string, unknown>;
+  metadata?: Record<string, string>;
   timestamp: string;
 }
 
@@ -701,7 +706,7 @@ export interface RecipientUnsubscribedWebhookPayload {
   mailType: MailType;
   subject?: string;
   tags?: string[];
-  metadata?: Record<string, unknown>;
+  metadata?: Record<string, string>;
   timestamp: string;
 }
 
@@ -714,7 +719,7 @@ export interface RecipientResubscribedWebhookPayload {
   mailType: MailType;
   subject?: string;
   tags?: string[];
-  metadata?: Record<string, unknown>;
+  metadata?: Record<string, string>;
   timestamp: string;
 }
 

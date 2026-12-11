@@ -77,6 +77,14 @@ export const AttachmentDisposition = {
 export type AttachmentDisposition =
   (typeof AttachmentDisposition)[keyof typeof AttachmentDisposition];
 
+export const TemplateMode = {
+  LIQUID: "liquid",
+  SIMPLE: "simple",
+  NONE: "none",
+} as const;
+
+export type TemplateMode = (typeof TemplateMode)[keyof typeof TemplateMode];
+
 export const BatchValidationMode = {
   STRICT: "strict",
   RELAXED: "relaxed",
